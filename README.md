@@ -1,37 +1,76 @@
-# Jobest x Atox
-
-### From a stack of resumes to a shortlist you can explain.
-
-Jobest gives hiring teams one place to collect applications, review evidence against role requirements, and prepare for interviews. It helps recruiters see **why** a candidate is worth a closer look and **what still needs verifying**, not just where they rank.
-
-[**Try the live demo**](https://jobest.conceptsquad.my/demo) · [What Jobest does](#what-jobest-does) · [A five-minute walkthrough](#a-five-minute-walkthrough)
-
-## Why Jobest
-
-Hiring gets slower when applications arrive in different places, reviewers use different criteria, and interview panels have to reconstruct why someone was shortlisted. A score alone doesn't solve that. Recruiters need to know what evidence supports it, which requirements weren't demonstrated, and what to ask next.
-
-Jobest keeps those answers with the candidate record, from the first PDF to the interview brief. The hiring team stays responsible for the decision.
-
-## What Jobest does
-
-| When you need to… | Jobest helps you… |
-| :--- | :--- |
-| **Collect applications** | Share a role-specific link or printable QR code. Applicants submit a PDF without creating an account, and get confirmation without waiting for triage. |
-| **Review a new applicant pool** | Define must-have skills, group resumes into triage bands, and decide which candidates warrant a deeper review. |
-| **Find evidence across resumes** | Ask AI Copilot to find candidates with a skill, compare postings, or check the analysis queue. Inspect tool activity and confirm changes before Copilot makes them. |
-| **Explain a shortlist** | Open candidate reports that connect recommendations to resume evidence, highlight gaps, and include panel perspectives. |
-| **Prepare for interviews** | Turn gaps and claims that still need verifying into interview questions, rather than asking every candidate the same generic questions. |
-
-## A five-minute walkthrough
-
-[Open the judge demo](https://jobest.conceptsquad.my/demo). No sign-up is required. You'll get a separate workspace with **4 job postings, 29 fictional candidates, and 23 example reports**.
-
-1. **Start in AI Copilot.** Ask: “Which job posting has the most candidates?” Then ask: “Find candidates with Python in their resumes.”
-2. **Open Reports.** Choose a role and open one candidate's report. Look for the evidence behind the recommendation and the questions it leaves open.
-3. **Try recruiter control.** Open a posting and inspect its share link or QR code. Public applications for demo postings start closed.
-
-> The demo uses synthetic resumes and example reports. It does not show real applicants or connect visitors to a recruiter's workspace.
+<div align="center">
+  <p><strong>ATOX HACKATHON &nbsp; / &nbsp; RECRUITING WORKSPACE</strong></p>
+  <h1>Jobest x Atox</h1>
+  <p><strong>From a stack of resumes to a shortlist you can explain.</strong></p>
+  <p>Collect applications, compare evidence, and walk into interviews knowing what to verify.</p>
+  <p><a href="https://jobest.conceptsquad.my/demo"><strong>Open the live demo</strong></a> &nbsp;·&nbsp; <a href="#the-five-minute-demo">Follow the walkthrough</a> &nbsp;·&nbsp; <a href="#what-we-validated">See what we tested</a></p>
+</div>
 
 ---
 
-For contributors: [Frontend](frontend/README.md) · [Backend](backend/README.md) · [Deployment notes](frontend/VERCEL.md)
+## The problem
+
+A recruiter can collect dozens of resumes and still struggle to answer a basic question: **why these candidates?** Applications arrive through different channels. Reviewers interpret requirements differently. By the interview, the panel has a shortlist but may not know which claims are supported, what was missing, or what to ask next.
+
+Jobest keeps those answers with the candidate record. Applicants get a straightforward way to submit a PDF; recruiters get a consistent way to review evidence; interviewers get questions tied to the gaps they need to verify. **The hiring team makes the decision.**
+
+## From application to interview
+
+```mermaid
+flowchart LR
+    A["Application link or QR"] --> B["PDF received"]
+    B --> C["Triage band"]
+    C --> D["Evidence review"]
+    D --> E["Report and interview brief"]
+    E --> F["Recruiter decision"]
+```
+
+| Step | What Jobest does | What the team gets |
+| :--- | :--- | :--- |
+| **01 / Collect** | Gives each role a shareable application link and printable QR code. Applicants submit a PDF without an account. | One place for applications, with intake the recruiter can close. |
+| **02 / Triage** | Queues triage after confirming receipt and groups resumes into screening bands. | A first-pass view without treating a screening score as a final recommendation. |
+| **03 / Investigate** | Lets Copilot search resumes, compare postings, and check analysis progress. | Answers backed by workspace records, with inspectable tool activity and confirmation before changes. |
+| **04 / Review** | Runs deeper analysis against the role criteria and assembles a candidate report. | Supporting evidence, gaps, panel perspectives, and interview questions. |
+
+## The five-minute demo
+
+[Open the demo](https://jobest.conceptsquad.my/demo) to get an isolated workspace with **4 postings, 29 fictional candidates, and 23 example reports**. No sign-up is required.
+
+| Try this | Look for |
+| :--- | :--- |
+| **Copilot:** “Which job posting has the most candidates?” | A comparison across postings, with the workspace tool result behind the answer. |
+| **Copilot:** “Find candidates with Python in their resumes.” | Matches linked to resume evidence, not just a list of names. |
+| **Reports:** open a candidate report for a robotics role. | Why the candidate was recommended, what still needs verifying, and what the interview can test. |
+| **Current Postings:** open a role's share controls. | A role-specific link and printable QR code. Demo postings start with public applications closed. |
+
+## Where AI helps, and where it stops
+
+- **Copilot** uses Google Gemini to plan tool calls and summarize results. Workspace tools supply the records; the model is not the source of truth. Requests that change workspace state require confirmation.
+- **Candidate analysis** uses the job description, recruiter criteria, and resume evidence to surface strengths, gaps, and interview questions. Missing evidence should prompt verification, not be treated as proof that someone lacks a skill.
+- **Triage** combines keyword matching with AI assistance when available. If the model is unavailable, Jobest can fall back to keyword scoring rather than treating the outage as a candidate signal.
+
+The public demo uses fictional resumes and clearly labeled example reports. It is separate from real recruiter accounts and applicant records.
+
+<details>
+<summary><strong>What each person sees</strong></summary>
+
+| Person | Before the handoff | What Jobest keeps together |
+| :--- | :--- | :--- |
+| Applicant | Finds the correct application form and submits a resume. | The role, the submitted PDF, and a receipt confirmation. |
+| Recruiter | Reviews applicants and decides where deeper review is useful. | The role criteria, screening results, and relevant resume evidence. |
+| Interview panel | Prepares to validate skills and claims. | The recommendation's rationale, unresolved questions, and an interview brief. |
+
+</details>
+
+## What we validated
+
+We submitted a synthetic PDF through the live application flow, verified that non-PDF files were rejected, and checked that the saved PDF matched the original. A live full-analysis run produced a report, panel review, and interview pack. After moving triage to the background, one hosted upload was acknowledged in under a second; the scheduled worker finished triage afterward.
+
+That validates the workflow, not the quality or fairness of hiring recommendations. Next, we'd compare Jobest reports with independent recruiter reviews, test whether evidence gaps are reported consistently, and measure queue behavior under bursts of applications.
+
+<details>
+<summary><strong>Contributor and deployment notes</strong></summary>
+
+[Frontend documentation](frontend/README.md) · [Backend documentation](backend/README.md) · [Deployment guide](frontend/VERCEL.md)
+
+</details>
