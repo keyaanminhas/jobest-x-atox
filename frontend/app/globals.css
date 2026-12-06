@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --jobest-focus: #2456cd;
+}
+
+body :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--jobest-focus);
+  outline-offset: 3px;
+}
+
+body {
+  accent-color: var(--jobest-focus);
+  scrollbar-color: #a5bad7 #f1f5fa;
+}
+
+h1, h2 {
+  text-wrap: balance;
+}
+
+:where(table, time) {
+  font-variant-numeric: tabular-nums;
+}
+
+html {
+  background: #f7f9fc;
+  font-size: 90%;
+}
+
+body {
+  min-height: 100vh;
+  color: #162238;
+  background: #f7f9fc;
+  font-family: var(--font-plex), sans-serif;
+  overflow-x: hidden;
+}
+
+* {
+  border-color: #e2e8f0;
+}
+
+::selection {
+  background: rgba(29, 78, 216, 0.18);
+}
+
+pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@media print {
+  aside,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  main {
+    width: 100% !important;
+  }
+
+  body,
+  html {
+    background: #fff !important;
+  }
+
+  section {
+    break-inside: avoid;
+  }
+}
+
+.lab-bg::before {
+  overflow: hidden;
+  max-width: 100vw;
+  max-height: 100vh;
+  box-sizing: border-box;
+}

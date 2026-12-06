@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+.venv
+app/storage
+__pycache__
+**/__pycache__
+*.log

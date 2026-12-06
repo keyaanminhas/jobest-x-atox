@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+pydantic
+python-dotenv
+httpx
+python-multipart
+pymupdf
+sqlalchemy[asyncio]>=2.0
+asyncpg
+alembic
+passlib[bcrypt]
+python-jose[cryptography]
+email-validator
+aiosqlite
+beautifulsoup4
+reportlab
